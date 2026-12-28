@@ -65,7 +65,7 @@ h1{font-size:24px;line-height:1.1;margin:0}
 </style>
 <ul id="spines" aria-label="Shelf"></ul><div class="wood base"></div>
 
-<script src="games.js?v=2"></script>
+<script src="games.js?v=3"></script>
 <script>{
 const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),K={beaten:"b",playing:"p","to play":"y",classics:"c"};
 const G=GAMES.map(g=>[g.cover,esc(g.title),K[g.status]||"y",0,g.genre||"",g.color||"#555",g.console||"Other"]);
@@ -85,7 +85,7 @@ function show(k){
   kind=k;list=G.filter(g=>k=='all'||g[2]==k);cur=-1;
   if(by=='console')list.sort((a,b)=>rank(a[6])-rank(b[6])||a[6].localeCompare(b[6])||name(a[1]).localeCompare(name(b[1])));
   if(by=='title')list.sort((a,b)=>name(a[1]).localeCompare(name(b[1])));
-  flow.innerHTML=list.map((g,i)=>`<li data-i="${i}"><div class="case"><img src="${g[0]}?v=2" alt="${g[1]}" decoding="async"></div></li>`).join('');
+  flow.innerHTML=list.map((g,i)=>`<li data-i="${i}"><div class="case"><img src="${g[0]}?v=3" alt="${g[1]}" decoding="async"></div></li>`).join('');
   sp.innerHTML=list.map((g,i)=>`${by=='console'&&g[6]!=list[i-1]?.[6]?`<li><button class="tag" data-i="${i}" aria-label="Go to ${esc(g[6])}"><span>${esc({"Game Boy Advance":"GBA"}[g[6]]||g[6])}</span></button></li>`:''}<li class="g"><button data-i="${i}" style="--c:${g[5]}" aria-label="${g[1]}"><span>${short(g[1])}</span></button></li>`).join('');
   for(const m of flow.querySelectorAll('img')){const f=()=>{const a=m.naturalWidth/m.naturalHeight;m.parentNode.style.setProperty('--cw',`calc(var(--w)*${a<.8?Math.min(1,a/.618):Math.min(1.25,.55+a*.55)})`)};m.complete&&m.naturalWidth?f():m.onload=f}
   flow.scrollLeft=0;sp.scrollLeft=0;draw();
