@@ -22,7 +22,7 @@ const GAMES = [
   {"title": "A Short Hike", "status": "beaten", "console": "PC and other", "genre": "Adventure", "cover": "cover-hike.webp", "color": "#7a551e"},
   {"title": "Mario & Luigi: Superstar Saga", "status": "playing", "console": "Game Boy Advance", "genre": "RPG", "cover": "cover-saga.webp", "color": "#4a58a8"},
   {"title": "Mario Tennis Fever", "status": "playing", "console": "Switch 2", "genre": "Sports", "cover": "cover-tennis.webp", "color": "#3c6524"},
-  {"title": "Animal Crossing: New Horizons", "status": "playing", "console": "Switch", "genre": "Life sim", "cover": "cover-acnh.webp", "color": "#7a581a"},
+  {"title": "Animal Crossing: New Horizons – Switch 2 Edition", "status": "playing", "console": "Switch 2", "genre": "Life sim", "cover": "cover-acnh.webp", "color": "#7a581a"},
   {"title": "Super Mario 64", "status": "to play", "console": "Nintendo 64", "genre": "3D platformer", "cover": "cover-sm64.webp", "color": "#b72134"},
   {"title": "The Legend of Zelda: Breath of the Wild", "status": "to play", "console": "Switch", "genre": "Action-adventure", "cover": "cover-botw.webp", "color": "#75553f"},
   {"title": "The Legend of Zelda: Tears of the Kingdom", "status": "to play", "console": "Switch", "genre": "Action-adventure", "cover": "cover-totk.webp", "color": "#2d655f"},

@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--wall:#7a1f1f;--w:clamp(130px,min(24vh,56vw),320px)}
+:root{color-scheme:dark;--wall:#7a1f1f;--w:clamp(130px,min(22vh,56vw),320px)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}body{height:100dvh}
-body{margin:0;color:#fff;font:16px/1.4 Rubik,system-ui,sans-serif;background:var(--wall);transition:background-color .5s;overflow:hidden;display:flex;flex-direction:column}
+body{min-height:100vh;min-height:100dvh}[hidden]{display:none!important}
+body{margin:0;color:#fff;font:16px/1.4 Rubik,system-ui,sans-serif;background:var(--wall);transition:background-color .5s;overflow-x:clip;display:flex;flex-direction:column}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 ul{list-style:none;margin:0;padding:0}
@@ -31,6 +31,7 @@ h1{font-size:24px;line-height:1.1;margin:0}
 <header><h1>My Switch shelf</h1><div id="bar"><label id="s"><select id="sort" aria-label="Sort games"><option value="mine">Sort: my order</option><option value="console">Sort: console</option><option value="title">Sort: title</option></select></label><div id="f" role="group" aria-label="Filter games"></div></div></header>
 
 <style>
+#shelf{flex:1;display:flex;flex-direction:column}
 #top{flex:1;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
 #flow{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px calc(50% - var(--w)*.31) 0}
 #flow::-webkit-scrollbar,#spines::-webkit-scrollbar{display:none}
@@ -40,14 +41,14 @@ h1{font-size:24px;line-height:1.1;margin:0}
 .case::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005 0,#fff5 2.5%,#fff0 6%,#fff0 60%,#ffffff1c 61%,#fff0 85%)}
 .wood{height:18px;flex:none;background:linear-gradient(#f0d9b0,#dcb883 35%,#c79d63 36%,#b98d54);box-shadow:0 8px 14px #0005;position:relative;z-index:2}
 </style>
-<main id="top"><ul id="flow" tabindex="0" aria-label="Game cases"></ul><div class="wood"></div></main>
+<div id="shelf"><main id="top"><ul id="flow" tabindex="0" aria-label="Game cases"></ul><div class="wood"></div></main>
 
 <style>
-#cap{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;padding:14px 12px 10px;max-width:640px;width:100%;margin:0 auto;text-align:center}
+#cap{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;padding:8px 12px 4px;max-width:640px;width:100%;margin:0 auto;text-align:center}
 #cap button{width:48px;height:48px;border-radius:50%;background:#0004}
 #cap svg{width:22px;display:block;margin:auto;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #cap h2{margin:0;font-size:20px;line-height:1.15;min-height:2.3em;display:grid;place-items:center;text-wrap:balance}
-#cap p{margin:5px 0 0;font-size:14px}
+#cap p{margin:2px 0 0;font-size:14px}
 </style>
 <section id="cap"><button id="prev" aria-label="Previous game"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div aria-live="polite"><h2 id="t"></h2><p id="m"></p></div>
@@ -56,16 +57,44 @@ h1{font-size:24px;line-height:1.1;margin:0}
 <style>
 #spines{flex:none;display:flex;overflow-x:auto;scrollbar-width:none;padding:16px 16px 0;align-items:flex-end;gap:2px}
 #spines li{flex:none}#spines li:first-child{margin-left:auto}#spines li:last-child{margin-right:auto}
-#spines button{display:block;width:34px;height:clamp(105px,17vh,190px);border-radius:3px 3px 0 0;background:linear-gradient(90deg,#fff5,#fff0 18%,#fff0 80%,#0004),var(--c);box-shadow:0 0 0 1px #0003;transition:transform .2s;position:relative}
+#spines button{display:block;width:34px;height:clamp(100px,14vh,170px);border-radius:3px 3px 0 0;background:linear-gradient(90deg,#fff5,#fff0 18%,#fff0 80%,#0004),var(--c);box-shadow:0 0 0 1px #0003;transition:transform .2s;position:relative}
 #spines button[aria-current=true]{transform:translateY(-12px);box-shadow:0 0 0 2px #fff}
 #spines .tag{width:30px;background:linear-gradient(90deg,#fff6,#fff0 20%,#0002),#e3c591;color:#2b1c08;margin-left:8px}#spines li:first-child .tag{margin-left:0}#spines .tag span{line-height:30px;font-weight:700}
 #spines span{writing-mode:vertical-rl;position:absolute;inset:8px 0;margin:auto;line-height:34px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.base{height:calc(26px + env(safe-area-inset-bottom,0px))}
-@media(max-height:560px){#spines,.wood:last-of-type{display:none}}
 </style>
-<ul id="spines" aria-label="Shelf"></ul><div class="wood base"></div>
+<ul id="spines" aria-label="Shelf"></ul><div class="wood"></div>
 
-<script src="games.js?v=3"></script>
+<style>
+#con{flex:none;display:flex;overflow-x:auto;scrollbar-width:none;padding:14px 8px 0;background:linear-gradient(#f0d9b0,#dcb883) 0 100%/100% 28px no-repeat}
+#con::-webkit-scrollbar{display:none}
+#con button{flex:none;min-width:76px;display:grid;justify-items:center;grid-template-rows:62px 28px;transition:opacity .2s}
+#con button:first-child{margin-left:auto}#con button:last-child{margin-right:auto}
+#con svg{width:72px;height:54px;align-self:end;display:block;overflow:visible;transition:transform .2s;filter:drop-shadow(0 2px 2px #0006)}
+#con span{font-size:13px;font-weight:700;line-height:28px;color:#2b1c08;padding:0 6px;white-space:nowrap}
+#con.on svg{opacity:.32}#con.on [aria-pressed=true] svg{opacity:1;transform:scale(1.14);transform-origin:50% 100%;filter:drop-shadow(0 0 9px #ffffffb0)}
+#con [aria-pressed=true] span{background:#2b1c08;color:#fff;border-radius:11px;line-height:22px;align-self:center;padding:0 9px}
+#con button:focus-visible{outline-offset:-3px}
+#floor{flex:none;display:grid;place-items:center;background:#0005;padding:4px 16px calc(4px + env(safe-area-inset-bottom,0px))}
+#floor a{color:#fff;font-weight:700;min-height:44px;display:grid;place-items:center;text-underline-offset:4px}
+</style>
+<div id="con" role="group" aria-label="Filter by original console"></div>
+<div id="floor"><a href="#list">See every game</a></div>
+</div>
+
+<style>
+#all{width:100%;max-width:1240px;margin:0 auto;padding:10px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+#all .top{display:flex;align-items:center;gap:6px;margin:0 0 12px -10px}#all .top a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+#all .top svg{width:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#all h2{margin:0;font-size:22px;line-height:1.15}
+#all ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,44%),1fr));gap:22px 14px}
+#all li button{display:block;width:100%;text-align:left}
+#all li img{display:block;width:100%;aspect-ratio:5/8;object-fit:contain;object-position:0 100%;filter:drop-shadow(0 4px 6px #0006)}
+#all li b{display:block;line-height:1.2;margin-top:9px;font-weight:700}#all li small{display:block;font-size:14px;line-height:1.35;margin-top:2px}
+#all li.h{grid-column:1/-1;font-size:18px;font-weight:700;border-bottom:4px solid #dcb883;padding:8px 0 6px}
+</style>
+<section id="all" hidden></section>
+
+<script src="games.js?v=4"></script>
 <script>{
 const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),K={beaten:"b",playing:"p","to play":"y",classics:"c"};
 const G=GAMES.map(g=>[g.cover,esc(g.title),K[g.status]||"y",0,g.genre||"",g.color||"#555",g.console||"Other"]);
@@ -75,24 +104,57 @@ const flow=$('flow'),sp=$('spines'),calm=matchMedia('(prefers-reduced-motion:red
 const C=['Switch 2','Switch','Wii U','3DS','Wii','GameCube','Game Boy Advance','Nintendo 64','Super Nintendo','Game Boy'];
 const rank=c=>c=='PC and other'?99:(C.indexOf(c)+1||50);
 const name=t=>t.replace(/^(The Legend of|The|A) /,'');
-let list=[],cur=-1,raf=0,by='mine',kind='all';
+const S=(b,x)=>`<svg viewBox="0 0 80 60" aria-hidden="true" fill="${b}">${x}</svg>`,q=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"${f?` fill="${f}"`:''}/>`,o=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}"${f?` fill="${f}"`:''}/>`,pl=(x,y,s,f)=>q(x-s,y-s/3,s*2,s/1.5,.6,f)+q(x-s/3,y-s,s/1.5,s*2,.6,f);
+const D='#26282d',L='#eceae4',G1='#b9bcc2',B='#7fb6d6';
+const ICON={
+'Switch 2':S(D,q(1,20,78,38,8)+q(14,22,52,34,2,B)+o(7.5,30,3.2,'#e9785b')+o(72.5,44,3.2,'#e9785b')+pl(7.5,43,3.4,G1)+o(72.5,31,2.4,G1)),
+'Switch':S(D,q(6,26,68,32,3)+q(6,26,13,32,6,'#e9785b')+q(61,26,13,32,6,'#4fb0b5')+q(21,29,38,26,1.5,B)+o(12.5,35,2.8,D)+o(67.5,48,2.8,D)),
+'Wii U':S(D,q(2,22,76,36,9)+q(20,27,40,25,2,B)+o(11,31,3.4,G1)+o(69,31,3.4,G1)+pl(11,43,3.8,G1)+o(69,43,2.6,G1)),
+'3DS':S('#3e7fa6',q(16,4,48,27,4)+q(22,8,36,19,1.5,B)+q(16,32,48,26,4)+q(27,36,26,18,1.5,B)+o(21.5,42,3,L)+o(58.5,42,2.4,L)),
+'Wii':S(L,q(22,6,17,48,2)+q(26,12,2.4,30,1,'#8d9299')+q(17,54,27,4,1.5,G1)+q(52,18,10,40,3)+pl(57,25,3,'#8d9299')+o(57,34,2.4,'#8d9299')+o(57,46,1.4,'#8d9299')+o(57,51,1.4,'#8d9299')),
+'GameCube':S('#6d62a8',`<path d="M26 16v-7q0-3 3-3h22q3 0 3 3v7" fill="none" stroke="#574d8c" stroke-width="4"/>`+q(16,15,48,43,4)+o(40,30,11,'#574d8c')+o(40,30,4,G1)+q(21,47,16,6,1.5,'#574d8c')+q(43,47,16,6,1.5,'#574d8c')),
+'Game Boy Advance':S('#6d62a8',q(4,24,72,34,12)+q(23,29,34,23,2,D)+q(27,32,26,17,1,B)+pl(14,40,4.5,L)+o(64,43,3,L)+o(70,37,3,L)),
+'Nintendo 64':S('#4b4e55',q(26,14,28,20,2,G1)+q(30,18,20,9,1,'#e9785b')+`<path d="M6 58V42q0-8 10-9l12-3h24l12 3q10 1 10 9v16z"/>`+[17,32,48,63].map(x=>o(x,49,4,D)).join('')),
+'Super Nintendo':S(G1,q(28,14,24,18,2,'#8d9299')+q(32,18,16,8,1,L)+q(8,30,64,18,4)+q(4,44,72,14,3,'#d9d7d0')+q(24,35,10,6,1.5,'#7a6cae')+q(46,35,10,6,1.5,'#7a6cae')+o(20,51,3,D)+o(60,51,3,D)),
+'Game Boy':S('#d9d7d0',q(22,2,36,56,4)+q(26,7,28,22,2,'#6b6f76')+q(30,10,20,16,1,'#a9b86a')+pl(32,39,4.6,D)+o(46,41,3,'#a5476b')+o(53,37,3,'#a5476b')),
+'PC and other':S(D,q(12,8,56,36,3)+q(15,11,50,28,1.5,B)+q(36,44,8,8,0)+q(20,52,40,6,2))};
+const other=S(D,q(10,28,60,30,5)+o(24,43,5,G1)+o(56,43,5,G1));
+const tag={'Game Boy Advance':'GBA','Nintendo 64':'N64','Super Nintendo':'SNES','PC and other':'PC'};
+let con='',at=0,list=[],cur=-1,raf=0,by='mine',kind='all';
 try{by=localStorage.shelfSort||by}catch{}
+$('f').innerHTML=F.map(([k,n])=>`<button id="f-${k}" data-k="${k}"></button>`).join('');
+const cons=[...new Set(G.map(g=>g[6]))].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
+$('con').innerHTML=cons.map(c=>`<button data-c="${esc(c)}" aria-label="${esc(c)}, ${G.filter(g=>g[6]==c).length} games">${ICON[c]||other}<span>${esc(tag[c]||c)}</span></button>`).join('');
 $('sort').value=by;if(!$('sort').value)$('sort').value=by='mine';
-$('f').innerHTML=F.map(([k,n])=>`<button id="f-${k}" data-k="${k}">${n}${/all|c/.test(k)?'':' '+G.filter(g=>g[2]==k).length}</button>`).join('');
 const short=t=>t.replace('The Legend of ','');
 function show(k){
   for(const b of $('f').children)b.setAttribute('aria-pressed',b.dataset.k==k);
-  kind=k;list=G.filter(g=>k=='all'||g[2]==k);cur=-1;
+  const fit=(k,c)=>G.filter(g=>(k=='all'||g[2]==k)&&(!c||g[6]==c));
+  kind=k;list=fit(k,con);cur=-1;at=0;
+  for(const [k,n] of F)$('f-'+k).textContent=n+(/all|c/.test(k)?'':' '+fit(k,con).length);
+  $('con').classList.toggle('on',!!con);for(const b of $('con').children){b.setAttribute('aria-pressed',b.dataset.c==con);if(con&&b.dataset.c==con)$('con').scrollTo({left:b.offsetLeft-$('con').offsetLeft-$('con').clientWidth/2+b.offsetWidth/2,behavior:calm.matches?'auto':'smooth'})}
   if(by=='console')list.sort((a,b)=>rank(a[6])-rank(b[6])||a[6].localeCompare(b[6])||name(a[1]).localeCompare(name(b[1])));
   if(by=='title')list.sort((a,b)=>name(a[1]).localeCompare(name(b[1])));
-  flow.innerHTML=list.map((g,i)=>`<li data-i="${i}"><div class="case"><img src="${g[0]}?v=3" alt="${g[1]}" decoding="async"></div></li>`).join('');
-  sp.innerHTML=list.map((g,i)=>`${by=='console'&&g[6]!=list[i-1]?.[6]?`<li><button class="tag" data-i="${i}" aria-label="Go to ${esc(g[6])}"><span>${esc({"Game Boy Advance":"GBA"}[g[6]]||g[6])}</span></button></li>`:''}<li class="g"><button data-i="${i}" style="--c:${g[5]}" aria-label="${g[1]}"><span>${short(g[1])}</span></button></li>`).join('');
+  flow.innerHTML=list.map((g,i)=>`<li data-i="${i}"><div class="case"><img src="${g[0]}?v=4" alt="${g[1]}" decoding="async"></div></li>`).join('');
+  sp.innerHTML=list.map((g,i)=>`${by=='console'&&g[6]!=list[i-1]?.[6]?`<li><button class="tag" data-i="${i}" aria-label="Go to ${esc(g[6])}"><span>${esc(tag[g[6]]||g[6])}</span></button></li>`:''}<li class="g"><button data-i="${i}" style="--c:${g[5]}" aria-label="${g[1]}"><span>${short(g[1])}</span></button></li>`).join('');
   for(const m of flow.querySelectorAll('img')){const f=()=>{const a=m.naturalWidth/m.naturalHeight;m.parentNode.style.setProperty('--cw',`calc(var(--w)*${a<.8?Math.min(1,a/.618):Math.min(1.25,.55+a*.55)})`)};m.complete&&m.naturalWidth?f():m.onload=f}
-  flow.scrollLeft=0;sp.scrollLeft=0;draw();
+  all();if(!$('shelf').hidden){flow.scrollLeft=0;sp.scrollLeft=0;draw()}
 }
+function all(){
+  $('all').innerHTML=`<div class="top"><a href="#" aria-label="Back to the shelf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>${list.length} ${esc(con)} ${list.length==1?'game':'games'}</h2></div><ul>`+list.map((g,i)=>(by=='console'&&g[6]!=list[i-1]?.[6]?`<li class="h">${esc(g[6])}</li>`:'')+`<li><button data-i="${i}"><img loading="lazy" src="${g[0]}?v=4" alt=""><b>${g[1]}</b><small>${N[g[2]]}${g[2]=='c'?'':', '+esc(g[6])}</small></button></li>`).join('')+'</ul>';
+}
+function route(){
+  const l=location.hash=='#list';$('shelf').hidden=l;$('all').hidden=!l;scrollTo(0,0);
+  if(!l){flow.style.scrollSnapType='none';flow.scrollLeft=at*step();cur=-1;draw();flow.style.scrollSnapType=''}
+}
+addEventListener('hashchange',route);
+$('all').addEventListener('click',e=>{const b=e.target.closest('button');if(b){at=+b.dataset.i;location.hash=''}});
+$('con').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  con=con==b.dataset.c?'':b.dataset.c;
+  show(con&&!G.some(g=>g[6]==con&&(kind=='all'||g[2]==kind))?'all':kind)});
 const step=()=>flow.firstElementChild.getBoundingClientRect().width;
 function draw(){
-  raf=0;const s=step(),x=flow.scrollLeft/s;
+  raf=0;if($('shelf').hidden)return;const s=step(),x=flow.scrollLeft/s;
   [...flow.children].forEach((li,i)=>{
     const d=i-x,a=Math.max(-1,Math.min(1,d)),c=li.firstElementChild;
     if(Math.abs(d)>8){c.style.visibility='hidden';return}
@@ -101,7 +163,7 @@ function draw(){
   });
   const n=Math.max(0,Math.min(list.length-1,Math.round(x)));
   if(n!=cur){
-    cur=n;const g=list[n];
+    cur=at=n;const g=list[n];
     $('t').innerHTML=g[1];$('m').innerHTML=`${N[g[2]]}${g[2]=='c'?'':' · '+esc(g[6]+' · '+g[4])}<span class="n"> · ${n+1} of ${list.length}</span>`;
     document.body.style.setProperty('--wall',g[5]);
     const sl=sp.querySelectorAll('.g');sl.forEach((l,i)=>l.firstElementChild.setAttribute('aria-current',i==n));
@@ -112,12 +174,12 @@ function draw(){
 const go=i=>{i=Math.max(0,Math.min(list.length-1,i));flow.scrollTo({left:i*step(),behavior:calm.matches||Math.abs(i-cur)>6?'auto':'smooth'})};
 const ask=()=>{raf=raf||requestAnimationFrame(draw)};
 flow.addEventListener('scroll',ask,{passive:true});
-addEventListener('resize',()=>{const i=cur;flow.scrollLeft=i*step();ask()});
+addEventListener('resize',()=>{if($('shelf').hidden)return;const i=cur;flow.scrollLeft=i*step();ask()});
 flow.addEventListener('click',e=>{const l=e.target.closest('li');if(l)go(+l.dataset.i)});
 sp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
-$('f').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+$('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(con&&k!='all'&&!G.some(g=>g[6]==con&&g[2]==k))con='';show(k)});
 $('sort').onchange=e=>{by=e.target.value;try{localStorage.shelfSort=by}catch{}show(kind)};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.target.id=='sort')return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}});
-show('all');
+addEventListener('keydown',e=>{if(e.target.id=='sort'||$('shelf').hidden)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+show('all');route();
 }</script></body></html>
