@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--wall:#7a1f1f;--w:clamp(130px,min(26vh,56vw),320px)}
+:root{color-scheme:dark;--wall:#7a1f1f;--w:clamp(130px,min(24vh,56vw),320px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}body{height:100dvh}
 body{margin:0;color:#fff;font:16px/1.4 Rubik,system-ui,sans-serif;background:var(--wall);transition:background-color .5s;overflow:hidden;display:flex;flex-direction:column}
@@ -20,20 +20,23 @@ ul{list-style:none;margin:0;padding:0}
 header{padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;max-width:1240px;width:100%;margin:0 auto}
 h1{font-size:24px;line-height:1.1;margin:0}
 #f{display:flex;max-width:100%;overflow-x:auto;gap:2px;background:#0004;border-radius:24px;padding:3px}
+#s{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+#s select{font:500 16px Rubik,system-ui,sans-serif;color:#fff;background:#0004;border:0;border-radius:22px;height:44px;padding:0 14px}
+#s option{color:#111;background:#fff}
+#bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:100%}
 #f button{min-height:42px;padding:0 clamp(8px,2.4vw,14px);border-radius:21px;font-size:14px;font-weight:500;white-space:nowrap}
 #f button[aria-pressed=true]{background:#fff;color:#1a1a1a}
+@media(max-width:700px){#bar{display:contents}header{column-gap:8px}#sort{padding:0 6px 0 12px}#f{order:3}.n{display:none}}
 </style>
-<header><h1>My Switch shelf</h1><div id="f" role="group" aria-label="Filter games"></div></header>
+<header><h1>My Switch shelf</h1><div id="bar"><label id="s"><select id="sort" aria-label="Sort games"><option value="mine">Sort: my order</option><option value="console">Sort: console</option><option value="title">Sort: title</option></select></label><div id="f" role="group" aria-label="Filter games"></div></div></header>
 
 <style>
 #top{flex:1;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
 #flow{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px calc(50% - var(--w)*.31) 0}
 #flow::-webkit-scrollbar,#spines::-webkit-scrollbar{display:none}
 #flow li{flex:none;width:calc(var(--w)*.62);height:calc(var(--w)/.618);scroll-snap-align:center;position:relative}
-.case{position:absolute;left:50%;top:0;width:var(--w);height:100%;margin-left:calc(var(--w)*-.5);transform-origin:50% 100%;border-radius:4px 7px 7px 4px;overflow:hidden;background:#222;box-shadow:0 0 0 2px #ffffff40,0 10px 22px #0007;will-change:transform}
-.case img{display:block;position:absolute;left:0;width:100%}
-.case img{height:100%;object-fit:cover}
-.case b{position:absolute;left:0;right:0;bottom:0;height:calc(100% - var(--w));display:grid;place-items:center;text-align:center;padding:6px 12px;font-size:clamp(14px,calc(var(--w)*.075),21px);line-height:1.15;text-shadow:0 1px 4px #000a}
+.case{--cw:var(--w);position:absolute;left:50%;bottom:0;width:var(--cw);margin-left:calc(var(--cw)*-.5);transform-origin:50% 100%;border-radius:4px 7px 7px 4px;overflow:hidden;background:#222;box-shadow:0 0 0 2px #ffffff40,0 10px 22px #0007;will-change:transform}
+.case img{display:block;width:100%;height:auto}
 .case::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005 0,#fff5 2.5%,#fff0 6%,#fff0 60%,#ffffff1c 61%,#fff0 85%)}
 .wood{height:18px;flex:none;background:linear-gradient(#f0d9b0,#dcb883 35%,#c79d63 36%,#b98d54);box-shadow:0 8px 14px #0005;position:relative;z-index:2}
 </style>
@@ -55,27 +58,36 @@ h1{font-size:24px;line-height:1.1;margin:0}
 #spines li{flex:none}#spines li:first-child{margin-left:auto}#spines li:last-child{margin-right:auto}
 #spines button{display:block;width:34px;height:clamp(105px,17vh,190px);border-radius:3px 3px 0 0;background:linear-gradient(90deg,#fff5,#fff0 18%,#fff0 80%,#0004),var(--c);box-shadow:0 0 0 1px #0003;transition:transform .2s;position:relative}
 #spines button[aria-current=true]{transform:translateY(-12px);box-shadow:0 0 0 2px #fff}
+#spines .tag{width:30px;background:linear-gradient(90deg,#fff6,#fff0 20%,#0002),#e3c591;color:#2b1c08;margin-left:8px}#spines li:first-child .tag{margin-left:0}#spines .tag span{line-height:30px;font-weight:700}
 #spines span{writing-mode:vertical-rl;position:absolute;inset:8px 0;margin:auto;line-height:34px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .base{height:calc(26px + env(safe-area-inset-bottom,0px))}
 @media(max-height:560px){#spines,.wood:last-of-type{display:none}}
 </style>
 <ul id="spines" aria-label="Shelf"></ul><div class="wood base"></div>
 
-<script src="games.js"></script>
+<script src="games.js?v=2"></script>
 <script>{
 const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),K={beaten:"b",playing:"p","to play":"y",classics:"c"};
-const G=GAMES.map(g=>[g.cover,esc(g.title),K[g.status]||"y",0,g.genre||"",g.color||"#555",g.showTitle]);
+const G=GAMES.map(g=>[g.cover,esc(g.title),K[g.status]||"y",0,g.genre||"",g.color||"#555",g.console||"Other"]);
 const N={b:'Beaten',p:'Playing',y:'Yet to play',c:'Nintendo Classics app'},$=i=>document.getElementById(i);
 const F=[['all','All'],['b','Beaten'],['p','Playing'],['y','To play'],['c','Classics']];
 const flow=$('flow'),sp=$('spines'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-let list=[],cur=-1,raf=0;
+const C=['Switch 2','Switch','Wii U','3DS','Wii','GameCube','Game Boy Advance','Nintendo 64','Super Nintendo','Game Boy'];
+const rank=c=>c=='PC and other'?99:(C.indexOf(c)+1||50);
+const name=t=>t.replace(/^(The Legend of|The|A) /,'');
+let list=[],cur=-1,raf=0,by='mine',kind='all';
+try{by=localStorage.shelfSort||by}catch{}
+$('sort').value=by;if(!$('sort').value)$('sort').value=by='mine';
 $('f').innerHTML=F.map(([k,n])=>`<button id="f-${k}" data-k="${k}">${n}${/all|c/.test(k)?'':' '+G.filter(g=>g[2]==k).length}</button>`).join('');
 const short=t=>t.replace('The Legend of ','');
 function show(k){
   for(const b of $('f').children)b.setAttribute('aria-pressed',b.dataset.k==k);
-  list=G.filter(g=>k=='all'||g[2]==k);cur=-1;
-  flow.innerHTML=list.map((g,i)=>`<li data-i="${i}"><div class="case"><img src="${g[0]}" alt="${g[1]}" decoding="async">${g[6]?`<b>${g[1]}</b>`:""}</div></li>`).join('');
-  sp.innerHTML=list.map((g,i)=>`<li><button data-i="${i}" style="--c:${g[5]}" aria-label="${g[1]}"><span>${short(g[1])}</span></button></li>`).join('');
+  kind=k;list=G.filter(g=>k=='all'||g[2]==k);cur=-1;
+  if(by=='console')list.sort((a,b)=>rank(a[6])-rank(b[6])||a[6].localeCompare(b[6])||name(a[1]).localeCompare(name(b[1])));
+  if(by=='title')list.sort((a,b)=>name(a[1]).localeCompare(name(b[1])));
+  flow.innerHTML=list.map((g,i)=>`<li data-i="${i}"><div class="case"><img src="${g[0]}?v=2" alt="${g[1]}" decoding="async"></div></li>`).join('');
+  sp.innerHTML=list.map((g,i)=>`${by=='console'&&g[6]!=list[i-1]?.[6]?`<li><button class="tag" data-i="${i}" aria-label="Go to ${esc(g[6])}"><span>${esc({"Game Boy Advance":"GBA"}[g[6]]||g[6])}</span></button></li>`:''}<li class="g"><button data-i="${i}" style="--c:${g[5]}" aria-label="${g[1]}"><span>${short(g[1])}</span></button></li>`).join('');
+  for(const m of flow.querySelectorAll('img')){const f=()=>{const a=m.naturalWidth/m.naturalHeight;m.parentNode.style.setProperty('--cw',`calc(var(--w)*${a<.8?Math.min(1,a/.618):Math.min(1.25,.55+a*.55)})`)};m.complete&&m.naturalWidth?f():m.onload=f}
   flow.scrollLeft=0;sp.scrollLeft=0;draw();
 }
 const step=()=>flow.firstElementChild.getBoundingClientRect().width;
@@ -90,10 +102,10 @@ function draw(){
   const n=Math.max(0,Math.min(list.length-1,Math.round(x)));
   if(n!=cur){
     cur=n;const g=list[n];
-    $('t').innerHTML=g[1];$('m').textContent=`${N[g[2]]} · ${g[2]=='c'?'':g[4]+' · '}${n+1} of ${list.length}`;
+    $('t').innerHTML=g[1];$('m').innerHTML=`${N[g[2]]}${g[2]=='c'?'':' · '+esc(g[6]+' · '+g[4])}<span class="n"> · ${n+1} of ${list.length}</span>`;
     document.body.style.setProperty('--wall',g[5]);
-    [...sp.children].forEach((l,i)=>l.firstElementChild.setAttribute('aria-current',i==n));
-    const b=sp.children[n];sp.scrollTo({left:b.offsetLeft-sp.offsetLeft-sp.clientWidth/2+17,behavior:calm.matches?'auto':'smooth'});
+    const sl=sp.querySelectorAll('.g');sl.forEach((l,i)=>l.firstElementChild.setAttribute('aria-current',i==n));
+    const b=sl[n];sp.scrollTo({left:b.offsetLeft-sp.offsetLeft-sp.clientWidth/2+17,behavior:calm.matches?'auto':'smooth'});
     $('prev').style.opacity=n?1:.35;$('next').style.opacity=n<list.length-1?1:.35;
   }
 }
@@ -104,7 +116,8 @@ addEventListener('resize',()=>{const i=cur;flow.scrollLeft=i*step();ask()});
 flow.addEventListener('click',e=>{const l=e.target.closest('li');if(l)go(+l.dataset.i)});
 sp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 $('f').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+$('sort').onchange=e=>{by=e.target.value;try{localStorage.shelfSort=by}catch{}show(kind)};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+addEventListener('keydown',e=>{if(e.target.id=='sort')return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}});
 show('all');
 }</script></body></html>
