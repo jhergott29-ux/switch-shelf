@@ -137,34 +137,36 @@ body:has(#shelf:not([hidden])){height:100vh;height:100dvh}
 #floor{padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px))}#floor nav{gap:7px}#floor a{height:clamp(52px,8vh,74px);gap:7px}
 </style>
 <style>
-#one{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:linear-gradient(#0003,#0003),var(--wall);color:#fff;overflow-y:auto}
+#one{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--wall);outline:0;color:#fff;overflow-y:auto}
 #one::backdrop{background:var(--wall,#222)}#one[open]{display:grid;place-items:center}
 #one>div{display:grid;justify-items:center;gap:14px;padding:16px;width:100%;max-width:430px}
-#big{width:min(76vw,340px,calc(48vh*var(--a,.618)));width:min(76vw,340px,calc(48dvh*var(--a,.618)));border-radius:5px 9px 9px 5px;overflow:hidden;box-shadow:0 0 0 2px #ffffff40,0 18px 50px #000}
+#big{width:min(76vw,340px,calc(44vh*var(--a,.618)));width:min(76vw,340px,calc(44dvh*var(--a,.618)));border-radius:5px 9px 9px 5px;overflow:hidden;box-shadow:0 0 0 2px #ffffff40,0 18px 50px #000}
 #big img{display:block;width:100%;height:auto}
 #one h2{margin:0;font-size:22px;line-height:1.15;text-align:center;text-wrap:balance}
 #sts{display:grid;gap:8px;width:min(100%,300px)}
 #sts button{min-height:48px;border-radius:24px;font-weight:700;font-size:16px;background:#0004}
 #ox{position:fixed;z-index:1;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border-radius:50%;background:#0005;display:grid;place-items:center}#ox svg{width:22px;stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none}
 #sts [aria-pressed=true]{background:#fff;color:#1a1a1a}
+#oc{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,300px);font-weight:700;font-size:16px;padding-left:18px}
+#oc select{font:500 16px Rubik,system-ui,sans-serif;color:#fff;background:#0004;border:0;border-radius:24px;height:48px;padding:0 14px;max-width:190px}#oc option{color:#111;background:#fff}
 #ob{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#ob button{background:#fff2;border-radius:22px;min-height:44px;padding:0 18px;font-weight:700;font-size:15px}
 </style>
-<dialog id="one" aria-labelledby="ot"><button id="ox" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div><div id="big"></div><h2 id="ot"></h2><div id="sts" role="group" aria-label="Status"></div><div id="ob"></div></div></dialog>
+<dialog id="one" aria-labelledby="ot" tabindex="-1" autofocus><button id="ox" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div><div id="big"></div><h2 id="ot"></h2><div id="sts" role="group" aria-label="Status"></div><label id="oc">Console <select id="ocs"></select></label><div id="ob"></div></div></dialog>
 <div id="toast" role="status" hidden></div>
 
-<script src="games.js?v=5"></script>
+<script src="games.js?v=14"></script>
 <script src="library.js?v=6"></script>
 <script>{
 const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),K={beaten:"b",playing:"p","to play":"y"};
 // wishlist, bought games and status changes are kept on this device
-let me={wish:[],own:[],st:{}};
+let me={wish:[],own:[],st:{},con:{}};
 try{me={...me,...JSON.parse(localStorage.shelfData||'{}')}}catch{}
 const hue=t=>{let n=0;for(const c of t)n=(n*31+c.charCodeAt())%360;return `hsl(${n} 48% 30%)`};
 const item=id=>{const i=id.indexOf('|');return{id,console:id.slice(0,i),title:id.slice(i+1)}};
 // a game: [cover, title, status, id, genre, color, console, bought]
 let G=[];
-const build=()=>{G=GAMES.map(g=>[g.cover,esc(g.title),me.st[g.title]||K[g.status]||"y",g.title,g.genre||"",g.color||"#555",g.console||"Other",0])
-  .concat(me.own.map(id=>{const x=item(id);return[COVERS[id]||'',esc(x.title),me.st[id]||'y',id,'',hue(x.title),x.console,1]}))};
+const build=()=>{G=GAMES.map(g=>[g.cover,esc(g.title),me.st[g.title]||K[g.status]||"y",g.title,g.genre||"",g.color||"#555",me.con[g.title]||g.console||"Other",0])
+  .concat(me.own.map(id=>{const x=item(id);return[COVERS[id]||'',esc(x.title),me.st[id]||'y',id,'',hue(x.title),me.con[id]||x.console,1]}))};
 build();
 const pic=(g,x='')=>g[0]?`<img src="${g[0]}?v=6" alt="${g[1]}" ${x}>`:`<span class="ph" style="--c:${g[5]}"><i>${esc(tag[g[6]]||g[6])}</i><u>${g[1]}</u></span>`;
 const N={b:'Beaten',p:'Playing',y:'Yet to play'},$=i=>document.getElementById(i);
@@ -246,7 +248,8 @@ $('wish').addEventListener('click',e=>{
   else if('copy' in b.dataset)navigator.clipboard.writeText(old).then(()=>toast('Backup copied. Paste it somewhere safe, like Notes.'),()=>toast('Couldn’t copy. Try again.'));
   else{const t=prompt('Paste your backup here. It replaces what is saved on this device.');if(!t)return;
     try{const d=JSON.parse(t);if(!Array.isArray(d.wish)||!Array.isArray(d.own)||typeof d.st!='object')throw 0;const ok=a=>a.filter(x=>typeof x=='string'&&x.includes('|'));
-      const st={};for(const k in d.st)if(N[d.st[k]])st[k]=d.st[k];me={wish:ok(d.wish),own:ok(d.own),st};keep();redo();toast('Backup restored',[undo])}catch{toast('That doesn’t look like a shelf backup.')}}
+      const st={};for(const k in d.st)if(N[d.st[k]])st[k]=d.st[k];const cn={};for(const k in d.con||{})if(C.includes(d.con[k])||d.con[k]=='PC and other')cn[k]=d.con[k];
+      me={wish:ok(d.wish),own:ok(d.own),st,con:cn};keep();redo();toast('Backup restored',[undo])}catch{toast('That doesn’t look like a shelf backup.')}}
 });
 // library
 let lcon='',shown=0,hits=[];
@@ -318,7 +321,8 @@ function open1(i){
   $('big').style.setProperty('--a',m&&m.naturalWidth?m.naturalWidth/m.naturalHeight:.618);
   $('big').innerHTML=pic(g);$('ot').innerHTML=g[1];
   $('ob').innerHTML=(g[7]?'<button data-w>Move back to wishlist</button>':'');$('ob').hidden=!g[7];
-  marks();$('one').showModal();
+  $('ocs').innerHTML=[...new Set([...C,'PC and other',g[6]])].map(c=>`<option${c==g[6]?' selected':''}>${esc(c)}</option>`).join('');
+  marks();$('one').showModal();$('one').focus();
   if(!calm.matches){const t=$('big').getBoundingClientRect();
     $('big').animate([{transform:`translate(${f.left+f.width/2-t.left-t.width/2}px,${f.top+f.height/2-t.top-t.height/2}px) scale(${f.width/t.width})`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}
   if(i!=cur)go(i);
@@ -327,9 +331,10 @@ const marks=()=>$('sts').innerHTML=[['b','Beaten'],['p','Playing'],['y','To play
 $('one').addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(b?.dataset.s){up[2]=me.st[up[3]]=b.dataset.s;keep();for(const x of $('sts').children)x.setAttribute('aria-pressed',x==b);return}
-  if(b&&'w' in b.dataset){const id=up[3],old=JSON.stringify(me);me.own=me.own.filter(x=>x!=id);delete me.st[id];me.wish=[id,...me.wish];keep();
+  if(b&&'w' in b.dataset){const id=up[3],old=JSON.stringify(me);me.own=me.own.filter(x=>x!=id);delete me.st[id];delete me.con[id];me.wish=[id,...me.wish];keep();
     toast(`${up[1]} is back on your wishlist`,[['Undo',()=>{me=JSON.parse(old);keep();redo(id)}]])}
-  if(b||!e.target.closest('#big,#ot,#sts'))$('one').close()});
+  if(b||!e.target.closest('#big,#ot,#sts,#oc'))$('one').close()});
+$('ocs').addEventListener('change',e=>{up[6]=me.con[up[3]]=e.target.value;keep()});
 $('one').addEventListener('close',()=>{const id=up[3];up=null;redo(id)});
 $('sort').onchange=e=>{by=e.target.value;try{localStorage.shelfSort=by}catch{}show(kind)};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);

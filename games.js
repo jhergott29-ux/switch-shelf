@@ -5,7 +5,7 @@ const GAMES = [
   {"title": "Mario & Luigi: Brothership", "status": "beaten", "console": "Switch", "genre": "RPG", "cover": "cover-brothership.webp", "color": "#406075"},
   {"title": "Paper Mario: The Thousand-Year Door", "status": "beaten", "console": "GameCube", "genre": "RPG", "cover": "cover-ttyd.webp", "color": "#a33920"},
   {"title": "Mario Kart World", "status": "beaten", "console": "Switch 2", "genre": "Racing", "cover": "cover-mkworld.webp", "color": "#7f5538"},
-  {"title": "Mario Kart 8 Deluxe", "status": "beaten", "console": "Wii U", "genre": "Racing", "cover": "cover-mk8.webp", "color": "#b22b24"},
+  {"title": "Mario Kart 8 Deluxe", "status": "beaten", "console": "Switch", "genre": "Racing", "cover": "cover-mk8.webp", "color": "#b22b24"},
   {"title": "Super Mario 3D World + Bowser's Fury", "status": "beaten", "console": "Wii U", "genre": "3D platformer", "cover": "cover-world3d.webp", "color": "#705d14"},
   {"title": "Super Mario Galaxy 2", "status": "beaten", "console": "Wii", "genre": "3D platformer", "cover": "cover-galaxy2.webp", "color": "#246484"},
   {"title": "Donkey Kong Bananza", "status": "beaten", "console": "Switch 2", "genre": "3D platformer", "cover": "cover-bananza.webp", "color": "#8e4d23"},
