@@ -1,4 +1,4 @@
-// Edit this list to update the shelf. status: "beaten", "playing", "to play" or "classics".
+// Edit this list to update the shelf. status: "beaten", "playing" or "to play".
 // console: the system the game first came out on. New names are fine; they get their own group.
 // To add a game, upload its cover image (any shape) to this folder and copy a line below.
 const GAMES = [
@@ -40,8 +40,4 @@ const GAMES = [
   {"title": "Golf Story", "status": "to play", "console": "Switch", "genre": "RPG", "cover": "cover-golf.webp", "color": "#7a5816"},
   {"title": "Hades", "status": "to play", "console": "PC and other", "genre": "Action roguelike", "cover": "cover-hades.webp", "color": "#984131"},
   {"title": "Shovel Knight: Treasure Trove", "status": "to play", "console": "PC and other", "genre": "2D platformer", "cover": "cover-shovel.webp", "color": "#7a561b"},
-  {"title": "Game Boy Advance", "status": "classics", "console": "Game Boy Advance", "genre": "Collection", "cover": "cover-gba.webp", "color": "#b7212c"},
-  {"title": "Nintendo 64", "status": "classics", "console": "Nintendo 64", "genre": "Collection", "cover": "cover-n64.webp", "color": "#b7212c"},
-  {"title": "Nintendo GameCube", "status": "classics", "console": "GameCube", "genre": "Collection", "cover": "cover-gcn.webp", "color": "#b7212c"},
-  {"title": "Super Nintendo", "status": "classics", "console": "Super Nintendo", "genre": "Collection", "cover": "cover-snes.webp", "color": "#b7212c"},
 ];

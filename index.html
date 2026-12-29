@@ -94,12 +94,12 @@ h1{font-size:24px;line-height:1.1;margin:0}
 </style>
 <section id="all" hidden></section>
 
-<script src="games.js?v=4"></script>
+<script src="games.js?v=5"></script>
 <script>{
-const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),K={beaten:"b",playing:"p","to play":"y",classics:"c"};
+const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),K={beaten:"b",playing:"p","to play":"y"};
 const G=GAMES.map(g=>[g.cover,esc(g.title),K[g.status]||"y",0,g.genre||"",g.color||"#555",g.console||"Other"]);
-const N={b:'Beaten',p:'Playing',y:'Yet to play',c:'Nintendo Classics app'},$=i=>document.getElementById(i);
-const F=[['all','All'],['b','Beaten'],['p','Playing'],['y','To play'],['c','Classics']];
+const N={b:'Beaten',p:'Playing',y:'Yet to play'},$=i=>document.getElementById(i);
+const F=[['all','All'],['b','Beaten'],['p','Playing'],['y','To play']];
 const flow=$('flow'),sp=$('spines'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 const C=['Switch 2','Switch','Wii U','3DS','Wii','GameCube','Game Boy Advance','Nintendo 64','Super Nintendo','Game Boy'];
 const rank=c=>c=='PC and other'?99:(C.indexOf(c)+1||50);
@@ -131,7 +131,7 @@ function show(k){
   for(const b of $('f').children)b.setAttribute('aria-pressed',b.dataset.k==k);
   const fit=(k,c)=>G.filter(g=>(k=='all'||g[2]==k)&&(!c||g[6]==c));
   kind=k;list=fit(k,con);cur=-1;at=0;
-  for(const [k,n] of F)$('f-'+k).textContent=n+(/all|c/.test(k)?'':' '+fit(k,con).length);
+  for(const [k,n] of F)$('f-'+k).textContent=n+(k=='all'?'':' '+fit(k,con).length);
   $('con').classList.toggle('on',!!con);for(const b of $('con').children){b.setAttribute('aria-pressed',b.dataset.c==con);if(con&&b.dataset.c==con)$('con').scrollTo({left:b.offsetLeft-$('con').offsetLeft-$('con').clientWidth/2+b.offsetWidth/2,behavior:calm.matches?'auto':'smooth'})}
   if(by=='console')list.sort((a,b)=>rank(a[6])-rank(b[6])||a[6].localeCompare(b[6])||name(a[1]).localeCompare(name(b[1])));
   if(by=='title')list.sort((a,b)=>name(a[1]).localeCompare(name(b[1])));
@@ -141,7 +141,7 @@ function show(k){
   all();if(!$('shelf').hidden){flow.scrollLeft=0;sp.scrollLeft=0;draw()}
 }
 function all(){
-  $('all').innerHTML=`<div class="top"><a href="#" aria-label="Back to the shelf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>${list.length} ${esc(con)} ${list.length==1?'game':'games'}</h2></div><ul>`+list.map((g,i)=>(by=='console'&&g[6]!=list[i-1]?.[6]?`<li class="h">${esc(g[6])}</li>`:'')+`<li><button data-i="${i}"><img loading="lazy" src="${g[0]}?v=4" alt=""><b>${g[1]}</b><small>${N[g[2]]}${g[2]=='c'?'':', '+esc(g[6])}</small></button></li>`).join('')+'</ul>';
+  $('all').innerHTML=`<div class="top"><a href="#" aria-label="Back to the shelf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>${list.length} ${esc(con)} ${list.length==1?'game':'games'}</h2></div><ul>`+list.map((g,i)=>(by=='console'&&g[6]!=list[i-1]?.[6]?`<li class="h">${esc(g[6])}</li>`:'')+`<li><button data-i="${i}"><img loading="lazy" src="${g[0]}?v=4" alt=""><b>${g[1]}</b><small>${N[g[2]]}${', '+esc(g[6])}</small></button></li>`).join('')+'</ul>';
 }
 function route(){
   const l=location.hash=='#list';$('shelf').hidden=l;$('all').hidden=!l;scrollTo(0,0);
@@ -164,7 +164,7 @@ function draw(){
   const n=Math.max(0,Math.min(list.length-1,Math.round(x)));
   if(n!=cur){
     cur=at=n;const g=list[n];
-    $('t').innerHTML=g[1];$('m').innerHTML=`${N[g[2]]}${g[2]=='c'?'':' · '+esc(g[6]+' · '+g[4])}<span class="n"> · ${n+1} of ${list.length}</span>`;
+    $('t').innerHTML=g[1];$('m').innerHTML=`${N[g[2]]}${' · '+esc(g[6]+' · '+g[4])}<span class="n"> · ${n+1} of ${list.length}</span>`;
     document.body.style.setProperty('--wall',g[5]);
     const sl=sp.querySelectorAll('.g');sl.forEach((l,i)=>l.firstElementChild.setAttribute('aria-current',i==n));
     const b=sl[n];sp.scrollTo({left:b.offsetLeft-sp.offsetLeft-sp.clientWidth/2+17,behavior:calm.matches?'auto':'smooth'});
