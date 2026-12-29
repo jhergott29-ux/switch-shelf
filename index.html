@@ -34,7 +34,7 @@ h1{font-size:24px;line-height:1.1;margin:0}
 #shelf{flex:1;display:flex;flex-direction:column}
 #top{flex:1;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
 #flow{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px calc(50% - var(--w)*.31) 0}
-#flow::-webkit-scrollbar,#spines::-webkit-scrollbar{display:none}
+#flow::-webkit-scrollbar{display:none}
 #flow li{flex:none;width:calc(var(--w)*.62);height:calc(var(--w)/.618);scroll-snap-align:center;position:relative}
 .case{cursor:pointer;--cw:var(--w);position:absolute;left:50%;bottom:0;width:var(--cw);margin-left:calc(var(--cw)*-.5);transform-origin:50% 100%;border-radius:4px 7px 7px 4px;overflow:hidden;background:#222;box-shadow:0 0 0 2px #ffffff40,0 10px 22px #0007;will-change:transform}
 .case img{display:block;width:100%;height:auto}
@@ -57,14 +57,7 @@ h1{font-size:24px;line-height:1.1;margin:0}
 <button id="next" aria-label="Next game"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></section>
 
 <style>
-#spines{flex:none;display:flex;overflow-x:auto;scrollbar-width:none;padding:16px 16px 0;align-items:flex-end;gap:2px}
-#spines li{flex:none}#spines li:first-child{margin-left:auto}#spines li:last-child{margin-right:auto}
-#spines button{display:block;width:34px;height:clamp(100px,14vh,170px);border-radius:3px 3px 0 0;background:linear-gradient(90deg,#fff5,#fff0 18%,#fff0 80%,#0004),var(--c);box-shadow:0 0 0 1px #0003;transition:transform .2s;position:relative}
-#spines button[aria-current=true]{transform:translateY(-12px);box-shadow:0 0 0 2px #fff}
-#spines .tag{width:30px;background:linear-gradient(90deg,#fff6,#fff0 20%,#0002),#e3c591;color:#2b1c08;margin-left:8px}#spines li:first-child .tag{margin-left:0}#spines .tag span{line-height:30px;font-weight:700}
-#spines span{writing-mode:vertical-rl;position:absolute;inset:8px 0;margin:auto;line-height:34px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
-<ul id="spines" aria-label="Shelf"></ul><div class="wood"></div>
 
 <style>
 #con{flex:none;display:flex;overflow-x:auto;scrollbar-width:none;padding:14px 8px 0;background:linear-gradient(#f0d9b0,#dcb883) 0 100%/100% 28px no-repeat}
@@ -137,11 +130,10 @@ header{max-width:none;padding:10px 0 0;gap:8px;column-gap:8px}
 /* the shelf fills exactly one screen; the cases take whatever height is left */
 body:has(#shelf:not([hidden])){height:100vh;height:100dvh}
 #shelf{min-height:0}#top{flex:1 1 0;min-height:130px;container-type:size}
-#flow{--w:min((100cqh - 32px)*.618,56vw,330px);padding-top:14px}
+#flow{--w:min((100cqh - 32px)*.618,64vw,380px);padding-top:14px}
 .wood{height:14px}
 #cap{padding:7px 12px 3px}#cap h2{font-size:19px}#cap button{width:46px;height:46px}
-#spines{padding-top:14px}#spines button{height:clamp(80px,12.5vh,170px)}
-#con{padding-top:8px;background-size:100% 26px}#con button{grid-template-rows:52px 26px}#con svg{width:67px;height:50px}#con span{line-height:26px}#con [aria-pressed=true] span,#con .now span{line-height:21px}
+#con{--i:clamp(62px,11vh,96px);padding-top:12px;background-size:100% 32px}#con button{min-width:calc(var(--i)*1.36);grid-template-rows:calc(var(--i) + 4px) 32px}#con svg{width:calc(var(--i)*1.25);height:calc(var(--i)*.94)}#con span{font-size:15px;line-height:32px}#con [aria-pressed=true] span,#con .now span{line-height:25px;border-radius:13px;padding:0 11px}
 #floor{padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px))}#floor nav{gap:7px}#floor a{height:clamp(52px,8vh,74px);gap:7px}
 </style>
 <style>
@@ -177,7 +169,7 @@ build();
 const pic=(g,x='')=>g[0]?`<img src="${g[0]}?v=6" alt="${g[1]}" ${x}>`:`<span class="ph" style="--c:${g[5]}"><i>${esc(tag[g[6]]||g[6])}</i><u>${g[1]}</u></span>`;
 const N={b:'Beaten',p:'Playing',y:'Yet to play'},$=i=>document.getElementById(i);
 const F=[['all','All'],['b','Beaten'],['p','Playing'],['y','To play']];
-const flow=$('flow'),sp=$('spines'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const flow=$('flow'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 const C=['Switch 2','Switch','Wii U','3DS','Wii','GameCube','Game Boy Advance','Nintendo 64','Virtual Boy','Super Nintendo','Game Boy','Sega Genesis','NES'];
 const rank=c=>c=='PC and other'?99:(C.indexOf(c)+1||50);
 const name=t=>t.replace(/^(The Legend of|The|A) /,'');
@@ -208,7 +200,6 @@ const shelf2=()=>{cons=[...new Set(G.map(g=>g[6]))].sort((a,b)=>rank(a)-rank(b)|
 $('con').innerHTML=cons.map(c=>`<button data-c="${esc(c)}" aria-label="${esc(c)}, ${G.filter(g=>g[6]==c).length} games">${ICON[c]||other}<span>${esc(tag[c]||c)}</span></button>`).join('');};
 shelf2();
 $('sort').value=by;if(!$('sort').value)$('sort').value=by='mine';
-const short=t=>t.replace('The Legend of ','');
 function show(k){
   for(const b of $('f').children)b.setAttribute('aria-pressed',b.dataset.k==k);
   const fit=(k,c)=>G.filter(g=>(k=='all'||g[2]==k)&&(!c||g[6]==c));
@@ -218,9 +209,8 @@ function show(k){
   if(by=='console')list.sort((a,b)=>rank(a[6])-rank(b[6])||a[6].localeCompare(b[6])||name(a[1]).localeCompare(name(b[1])));
   if(by=='title')list.sort((a,b)=>name(a[1]).localeCompare(name(b[1])));
   flow.innerHTML=list.map((g,i)=>`<li data-i="${i}"><div class="case">${pic(g,'decoding="async"')}</div></li>`).join('');
-  sp.innerHTML=list.map((g,i)=>`${by=='console'&&g[6]!=list[i-1]?.[6]?`<li><button class="tag" data-i="${i}" aria-label="Go to ${esc(g[6])}"><span>${esc(tag[g[6]]||g[6])}</span></button></li>`:''}<li class="g"><button data-i="${i}" style="--c:${g[5]}" aria-label="${g[1]}"><span>${short(g[1])}</span></button></li>`).join('');
   for(const m of flow.querySelectorAll('img')){const f=()=>{const a=m.naturalWidth/m.naturalHeight;m.parentNode.style.setProperty('--cw',`calc(var(--w)*${a<.8?Math.min(1,a/.618):Math.min(1.25,.55+a*.55)})`)};m.complete&&m.naturalWidth?f():m.onload=f}
-  all();if(!$('shelf').hidden){flow.scrollLeft=0;sp.scrollLeft=0;draw()}
+  all();if(!$('shelf').hidden){flow.scrollLeft=0;draw()}
 }
 function all(){
   $('all').innerHTML=`<div class="top"><a href="#" aria-label="Back to the shelf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>${list.length} ${esc(con)} ${list.length==1?'game':'games'}</h2></div><ul>`+list.map((g,i)=>(by=='console'&&g[6]!=list[i-1]?.[6]?`<li class="h">${esc(g[6])}</li>`:'')+`<li><button data-i="${i}"><span class="pic">${pic(g,'loading="lazy"')}</span><b>${g[1]}</b><small>${N[g[2]]}${', '+esc(g[6])}</small></button></li>`).join('')+'</ul>';
@@ -311,8 +301,6 @@ function draw(){
     cur=at=n;const g=list[n];
     $('t').innerHTML=g[1];light(g[6]);
     document.body.style.setProperty('--wall',g[5]);
-    const sl=sp.querySelectorAll('.g');sl.forEach((l,i)=>l.firstElementChild.setAttribute('aria-current',i==n));
-    const b=sl[n];sp.scrollTo({left:b.offsetLeft-sp.offsetLeft-sp.clientWidth/2+17,behavior:calm.matches?'auto':'smooth'});
     $('prev').style.opacity=n?1:.35;$('next').style.opacity=n<list.length-1?1:.35;
   }
 }
@@ -322,7 +310,6 @@ flow.addEventListener('scroll',ask,{passive:true});
 addEventListener('resize',()=>{if($('shelf').hidden)return;const i=cur;flow.scrollLeft=i*step();ask()});
 flow.addEventListener('click',e=>{const l=e.target.closest('li');if(l)open1(+l.dataset.i)});
 flow.addEventListener('keydown',e=>{if(e.key=='Enter')open1(cur)});
-sp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 $('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(con&&k!='all'&&!G.some(g=>g[6]==con&&g[2]==k))con='';show(k)});
 // tap a case: it grows, with its status underneath
 let up=null;
