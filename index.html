@@ -127,6 +127,23 @@ background:repeating-linear-gradient(178deg,#0000 0 7px,#5a34100f 7px 8px,#0000 
 <div class="find"><input id="lq" type="search" placeholder="Search the library" aria-label="Search the library" autocomplete="off"><div id="lc" role="group" aria-label="Console"></div></div>
 <ul id="ll"></ul><p id="ln"></p><div id="lm" style="height:1px"></div></section>
 <style>
+/* filter bar: edge to edge */
+header{max-width:none;padding:10px 0 0;gap:8px;column-gap:8px}
+#bar{display:contents}h1{margin-left:16px;font-size:clamp(19px,5.9vw,24px);white-space:nowrap}#s{margin-right:16px}#sort{height:40px;font-size:clamp(14px,4vw,16px)}
+#f{order:3;flex:0 0 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;border-radius:0;max-width:none}
+#f button{min-height:44px;border-radius:0;padding:0 4px;font-size:15px}#f button+button{border-left:1px solid #fff2}
+#f button:focus-visible{outline-offset:-4px}
+/* the shelf fills exactly one screen; the cases take whatever height is left */
+body:has(#shelf:not([hidden])){height:100vh;height:100dvh}
+#shelf{min-height:0}#top{flex:1 1 0;min-height:130px;container-type:size}
+#flow{--w:min((100cqh - 32px)*.618,56vw,330px);padding-top:14px}
+.wood{height:14px}
+#cap{padding:6px 12px 2px}#cap h2{font-size:19px}#cap button{width:46px;height:46px}
+#spines{padding-top:14px}#spines button{height:clamp(80px,12.5vh,170px)}
+#con{padding-top:8px;background-size:100% 26px}#con button{grid-template-rows:52px 26px}#con svg{width:67px;height:50px}#con span{line-height:26px}#con [aria-pressed=true] span{line-height:21px}
+#floor{padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px))}#floor nav{gap:7px}#floor a{height:clamp(52px,8vh,74px);gap:7px}
+</style>
+<style>
 #one{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:linear-gradient(#0003,#0003),var(--wall);color:#fff;overflow-y:auto}
 #one::backdrop{background:var(--wall,#222)}#one[open]{display:grid;place-items:center}
 #one>div{display:grid;justify-items:center;gap:14px;padding:16px;width:100%;max-width:430px}
