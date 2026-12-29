@@ -28,7 +28,7 @@ h1{font-size:24px;line-height:1.1;margin:0}
 #f button[aria-pressed=true]{background:#fff;color:#1a1a1a}
 @media(max-width:700px){#bar{display:contents}header{column-gap:8px}#sort{padding:0 6px 0 12px}#f{order:3}.n{display:none}}
 </style>
-<header><h1>My Switch shelf</h1><div id="bar"><label id="s"><select id="sort" aria-label="Sort games"><option value="mine">Sort: my order</option><option value="console">Sort: console</option><option value="title">Sort: title</option></select></label><div id="f" role="group" aria-label="Filter games"></div></div></header>
+<header><h1>My Switch Shelf</h1><div id="bar"><label id="s"><select id="sort" aria-label="Sort games"><option value="mine">Sort: my order</option><option value="console">Sort: console</option><option value="title">Sort: title</option></select></label><div id="f" role="group" aria-label="Filter games"></div></div></header>
 
 <style>
 #shelf{flex:1;display:flex;flex-direction:column}
@@ -76,10 +76,12 @@ h1{font-size:24px;line-height:1.1;margin:0}
 #con.on svg{opacity:.32}#con.on [aria-pressed=true] svg{opacity:1;transform:scale(1.14);transform-origin:50% 100%;filter:drop-shadow(0 0 9px #ffffffb0)}
 #con [aria-pressed=true] span{background:#2b1c08;color:#fff;border-radius:11px;line-height:22px;align-self:center;padding:0 9px}
 #con button:focus-visible{outline-offset:-3px}
-#floor{flex:none;display:grid;place-items:center;background:#0005;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
-#floor nav{display:flex;gap:10px;width:100%;max-width:440px}
-#floor a{flex:1;min-height:46px;display:grid;place-items:center;border-radius:23px;padding:0 12px;background:#fff;color:#1a1a1a;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
-#floor a:active{opacity:.75}
+#floor{flex:none;background:#7d5429;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:inset 0 7px 8px -4px #0008}
+#floor nav{display:flex;gap:8px;max-width:760px;margin:0 auto}
+#floor a{flex:1;height:74px;display:grid;align-content:center;justify-items:center;gap:9px;color:#2b1803;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;border-radius:0;
+background:repeating-linear-gradient(178deg,#0000 0 7px,#5a34100f 7px 8px,#0000 8px 13px,#fff1 13px 14px),linear-gradient(#c4935a,#b07f47);box-shadow:inset 0 2px 0 #dcb07a,inset 0 -3px 0 #8a5f30,inset 2px 0 0 #cfa06a66,inset -2px 0 0 #8a5f3066,0 2px 4px #0007}
+#floor a::before{content:"";width:58px;height:9px;background:linear-gradient(#55585e,#1f2125);box-shadow:0 3px 3px #0006}
+#floor a:active{transform:translateY(3px);filter:brightness(1.07)}
 </style>
 <div id="con" role="group" aria-label="Filter by original console"></div>
 <div id="floor"><nav><a href="#list">See every game</a><a href="#wishlist" id="wl">Wishlist</a></nav></div>
