@@ -36,11 +36,10 @@ h1{font-size:24px;line-height:1.1;margin:0}
 #flow{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px calc(50% - var(--w)*.31) 0}
 #flow::-webkit-scrollbar,#spines::-webkit-scrollbar{display:none}
 #flow li{flex:none;width:calc(var(--w)*.62);height:calc(var(--w)/.618);scroll-snap-align:center;position:relative}
-.case{--cw:var(--w);position:absolute;left:50%;bottom:0;width:var(--cw);margin-left:calc(var(--cw)*-.5);transform-origin:50% 100%;border-radius:4px 7px 7px 4px;overflow:hidden;background:#222;box-shadow:0 0 0 2px #ffffff40,0 10px 22px #0007;will-change:transform}
+.case{cursor:pointer;--cw:var(--w);position:absolute;left:50%;bottom:0;width:var(--cw);margin-left:calc(var(--cw)*-.5);transform-origin:50% 100%;border-radius:4px 7px 7px 4px;overflow:hidden;background:#222;box-shadow:0 0 0 2px #ffffff40,0 10px 22px #0007;will-change:transform}
 .case img{display:block;width:100%;height:auto}
 .ph{display:grid;grid-template-rows:auto 1fr;aspect-ratio:.618;width:100%;background:linear-gradient(160deg,#fff3,#fff0 45%,#0003),var(--c);color:#fff;container-type:inline-size;text-align:center;border-radius:4px;overflow:hidden}
 .ph i{font:700 8.5cqw/1 Rubik,sans-serif;background:#0004;padding:5cqw 2cqw}.ph u{text-decoration:none;font:700 12.5cqw/1.12 Rubik,sans-serif;align-self:center;padding:3cqw 6cqw 10cqw;overflow-wrap:break-word;text-wrap:balance}
-#m select{width:116px;font:500 15px Rubik,system-ui,sans-serif;color:#fff;background:#0004;border:0;border-radius:15px;height:32px;padding:0 6px 0 10px;margin-right:2px}#m option{color:#111;background:#fff}
 .case::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005 0,#fff5 2.5%,#fff0 6%,#fff0 60%,#ffffff1c 61%,#fff0 85%)}
 .wood{height:18px;flex:none;background:linear-gradient(#f0d9b0,#dcb883 35%,#c79d63 36%,#b98d54);box-shadow:0 8px 14px #0005;position:relative;z-index:2}
 </style>
@@ -125,6 +124,19 @@ h1{font-size:24px;line-height:1.1;margin:0}
 <section id="lib" class="v" hidden><div class="top"><a href="#wishlist" aria-label="Back to wishlist"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Add to wishlist</h2></div>
 <div class="find"><input id="lq" type="search" placeholder="Search the library" aria-label="Search the library" autocomplete="off"><div id="lc" role="group" aria-label="Console"></div></div>
 <ul id="ll"></ul><p id="ln"></p><div id="lm" style="height:1px"></div></section>
+<style>
+#one{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0000;color:#fff;overflow-y:auto}
+#one::backdrop{background:#000000e6}#one[open]{display:grid;place-items:center}
+#one>div{display:grid;justify-items:center;gap:18px;padding:16px;width:100%;max-width:430px}
+#big{width:min(76vw,340px,calc(56vh*var(--a,.618)));width:min(76vw,340px,calc(56dvh*var(--a,.618)));border-radius:5px 9px 9px 5px;overflow:hidden;box-shadow:0 0 0 2px #ffffff40,0 18px 50px #000}
+#big img{display:block;width:100%;height:auto}
+#one h2{margin:0;font-size:22px;line-height:1.15;text-align:center;text-wrap:balance}
+#sts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;background:#fff2;border-radius:27px;padding:4px}
+#sts button{min-height:46px;border-radius:23px;font-weight:700;font-size:15px}
+#sts [aria-pressed=true]{background:#fff;color:#1a1a1a}
+#ob{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#ob button{background:#fff2;border-radius:22px;min-height:44px;padding:0 18px;font-weight:700;font-size:15px}
+</style>
+<dialog id="one" aria-labelledby="ot"><div><div id="big"></div><h2 id="ot"></h2><div id="sts" role="group" aria-label="Status"></div><div id="ob"></div></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 <script src="games.js?v=5"></script>
@@ -269,7 +281,7 @@ function draw(){
   const n=Math.max(0,Math.min(list.length-1,Math.round(x)));
   if(n!=cur){
     cur=at=n;const g=list[n];
-    $('t').innerHTML=g[1];$('m').innerHTML=`<select id="st" aria-label="Status">${['b','p','y'].map(k=>`<option value="${k}"${g[2]==k?' selected':''}>${N[k]}</option>`).join('')}${g[7]?'<option value="w">Move back to wishlist</option>':''}</select>${' · '+esc(g[6]+(g[4]?' · '+g[4]:''))}<span class="n"> · ${n+1} of ${list.length}</span>`;
+    $('t').innerHTML=g[1];$('m').innerHTML=`${N[g[2]]}${' · '+esc(g[6]+(g[4]?' · '+g[4]:''))}<span class="n"> · ${n+1} of ${list.length}</span>`;
     document.body.style.setProperty('--wall',g[5]);
     const sl=sp.querySelectorAll('.g');sl.forEach((l,i)=>l.firstElementChild.setAttribute('aria-current',i==n));
     const b=sl[n];sp.scrollTo({left:b.offsetLeft-sp.offsetLeft-sp.clientWidth/2+17,behavior:calm.matches?'auto':'smooth'});
@@ -280,15 +292,32 @@ const go=i=>{i=Math.max(0,Math.min(list.length-1,i));flow.scrollTo({left:i*step(
 const ask=()=>{raf=raf||requestAnimationFrame(draw)};
 flow.addEventListener('scroll',ask,{passive:true});
 addEventListener('resize',()=>{if($('shelf').hidden)return;const i=cur;flow.scrollLeft=i*step();ask()});
-flow.addEventListener('click',e=>{const l=e.target.closest('li');if(l)go(+l.dataset.i)});
+flow.addEventListener('click',e=>{const l=e.target.closest('li');if(l)open1(+l.dataset.i)});
+flow.addEventListener('keydown',e=>{if(e.key=='Enter')open1(cur)});
 sp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 $('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(con&&k!='all'&&!G.some(g=>g[6]==con&&g[2]==k))con='';show(k)});
-$('m').addEventListener('change',e=>{
-  const g=list[cur],v=e.target.value,old=JSON.stringify(me);
-  if(v=='w'){me.own=me.own.filter(x=>x!=g[3]);delete me.st[g[3]];me.wish=[g[3],...me.wish]}else me.st[g[3]]=v;
-  keep();redo(g[3]);toast(v=='w'?`${g[1]} is back on your wishlist`:`${g[1]}: ${N[v]}`,[['Undo',()=>{me=JSON.parse(old);keep();redo(g[3])}]])});
+// tap a case: it grows, with its status underneath
+let up=null;
+function open1(i){
+  const g=up=list[i],c=flow.children[i].firstElementChild,m=c.querySelector('img'),f=c.getBoundingClientRect();
+  $('big').style.setProperty('--a',m&&m.naturalWidth?m.naturalWidth/m.naturalHeight:.618);
+  $('big').innerHTML=pic(g);$('ot').innerHTML=g[1];
+  $('ob').innerHTML=(g[7]?'<button data-w>Move back to wishlist</button>':'')+'<button data-x>Done</button>';
+  marks();$('one').showModal();
+  if(!calm.matches){const t=$('big').getBoundingClientRect();
+    $('big').animate([{transform:`translate(${f.left+f.width/2-t.left-t.width/2}px,${f.top+f.height/2-t.top-t.height/2}px) scale(${f.width/t.width})`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}
+  if(i!=cur)go(i);
+}
+const marks=()=>$('sts').innerHTML=[['b','Beaten'],['p','Playing'],['y','To play']].map(([k,n])=>`<button data-s="${k}" aria-pressed="${up[2]==k}">${n}</button>`).join('');
+$('one').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b?.dataset.s){up[2]=me.st[up[3]]=b.dataset.s;keep();for(const x of $('sts').children)x.setAttribute('aria-pressed',x==b);return}
+  if(b&&'w' in b.dataset){const id=up[3],old=JSON.stringify(me);me.own=me.own.filter(x=>x!=id);delete me.st[id];me.wish=[id,...me.wish];keep();
+    toast(`${up[1]} is back on your wishlist`,[['Undo',()=>{me=JSON.parse(old);keep();redo(id)}]])}
+  if(b||!e.target.closest('#big,#ot,#sts'))$('one').close()});
+$('one').addEventListener('close',()=>{const id=up[3];up=null;redo(id)});
 $('sort').onchange=e=>{by=e.target.value;try{localStorage.shelfSort=by}catch{}show(kind)};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.target.matches('select,input')||$('shelf').hidden)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+addEventListener('keydown',e=>{if($('one').open||e.target.matches('select,input')||$('shelf').hidden)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}});
 show('all');route();
 }</script></body></html>
