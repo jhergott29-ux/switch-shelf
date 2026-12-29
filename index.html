@@ -53,7 +53,7 @@ h1{font-size:24px;line-height:1.1;margin:0}
 #cap p{margin:2px 0 0;font-size:14px}
 </style>
 <section id="cap"><button id="prev" aria-label="Previous game"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div aria-live="polite"><h2 id="t"></h2><p id="m"></p></div>
+<div aria-live="polite"><h2 id="t"></h2></div>
 <button id="next" aria-label="Next game"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></section>
 
 <style>
@@ -73,6 +73,7 @@ h1{font-size:24px;line-height:1.1;margin:0}
 #con button:first-child{margin-left:auto}#con button:last-child{margin-right:auto}
 #con svg{width:72px;height:54px;align-self:end;display:block;overflow:visible;transition:transform .2s;filter:drop-shadow(0 2px 2px #0006)}
 #con span{font-size:13px;font-weight:700;line-height:28px;color:#2b1c08;padding:0 6px;white-space:nowrap}
+#con .now svg{transform:scale(1.12);transform-origin:50% 100%;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px #ffffffc0)}#con .now span{background:#2b1c08;color:#fff;border-radius:11px;align-self:center;padding:0 9px}
 #con.on svg{opacity:.32}#con.on [aria-pressed=true] svg{opacity:1;transform:scale(1.14);transform-origin:50% 100%;filter:drop-shadow(0 0 9px #ffffffb0)}
 #con [aria-pressed=true] span{background:#2b1c08;color:#fff;border-radius:11px;line-height:22px;align-self:center;padding:0 9px}
 #con button:focus-visible{outline-offset:-3px}
@@ -138,9 +139,9 @@ body:has(#shelf:not([hidden])){height:100vh;height:100dvh}
 #shelf{min-height:0}#top{flex:1 1 0;min-height:130px;container-type:size}
 #flow{--w:min((100cqh - 32px)*.618,56vw,330px);padding-top:14px}
 .wood{height:14px}
-#cap{padding:6px 12px 2px}#cap h2{font-size:19px}#cap button{width:46px;height:46px}
+#cap{padding:7px 12px 3px}#cap h2{font-size:19px}#cap button{width:46px;height:46px}
 #spines{padding-top:14px}#spines button{height:clamp(80px,12.5vh,170px)}
-#con{padding-top:8px;background-size:100% 26px}#con button{grid-template-rows:52px 26px}#con svg{width:67px;height:50px}#con span{line-height:26px}#con [aria-pressed=true] span{line-height:21px}
+#con{padding-top:8px;background-size:100% 26px}#con button{grid-template-rows:52px 26px}#con svg{width:67px;height:50px}#con span{line-height:26px}#con [aria-pressed=true] span,#con .now span{line-height:21px}
 #floor{padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px))}#floor nav{gap:7px}#floor a{height:clamp(52px,8vh,74px);gap:7px}
 </style>
 <style>
@@ -290,6 +291,13 @@ $('con').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   con=con==b.dataset.c?'':b.dataset.c;
   show(con&&!G.some(g=>g[6]==con&&(kind=='all'||g[2]==kind))?'all':kind)});
 const step=()=>flow.firstElementChild.getBoundingClientRect().width;
+// light up the console the front game belongs to
+let lit='';
+function light(c){
+  for(const b of $('con').children)b.classList.toggle('now',b.dataset.c==c);
+  if(c==lit)return;lit=c;const b=$('con').querySelector('.now');
+  if(b)$('con').scrollTo({left:b.offsetLeft-$('con').offsetLeft-$('con').clientWidth/2+b.offsetWidth/2,behavior:calm.matches?'auto':'smooth'});
+}
 function draw(){
   raf=0;if($('shelf').hidden)return;const s=step(),x=flow.scrollLeft/s;
   [...flow.children].forEach((li,i)=>{
@@ -301,7 +309,7 @@ function draw(){
   const n=Math.max(0,Math.min(list.length-1,Math.round(x)));
   if(n!=cur){
     cur=at=n;const g=list[n];
-    $('t').innerHTML=g[1];$('m').innerHTML=`${esc(g[6]+(g[4]?' · '+g[4]:''))}<span class="n"> · ${n+1} of ${list.length}</span>`;
+    $('t').innerHTML=g[1];light(g[6]);
     document.body.style.setProperty('--wall',g[5]);
     const sl=sp.querySelectorAll('.g');sl.forEach((l,i)=>l.firstElementChild.setAttribute('aria-current',i==n));
     const b=sl[n];sp.scrollTo({left:b.offsetLeft-sp.offsetLeft-sp.clientWidth/2+17,behavior:calm.matches?'auto':'smooth'});
