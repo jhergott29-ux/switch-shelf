@@ -125,18 +125,19 @@ h1{font-size:24px;line-height:1.1;margin:0}
 <div class="find"><input id="lq" type="search" placeholder="Search the library" aria-label="Search the library" autocomplete="off"><div id="lc" role="group" aria-label="Console"></div></div>
 <ul id="ll"></ul><p id="ln"></p><div id="lm" style="height:1px"></div></section>
 <style>
-#one{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0000;color:#fff;overflow-y:auto}
-#one::backdrop{background:#000000e6}#one[open]{display:grid;place-items:center}
-#one>div{display:grid;justify-items:center;gap:18px;padding:16px;width:100%;max-width:430px}
-#big{width:min(76vw,340px,calc(56vh*var(--a,.618)));width:min(76vw,340px,calc(56dvh*var(--a,.618)));border-radius:5px 9px 9px 5px;overflow:hidden;box-shadow:0 0 0 2px #ffffff40,0 18px 50px #000}
+#one{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:linear-gradient(#0003,#0003),var(--wall);color:#fff;overflow-y:auto}
+#one::backdrop{background:var(--wall,#222)}#one[open]{display:grid;place-items:center}
+#one>div{display:grid;justify-items:center;gap:14px;padding:16px;width:100%;max-width:430px}
+#big{width:min(76vw,340px,calc(48vh*var(--a,.618)));width:min(76vw,340px,calc(48dvh*var(--a,.618)));border-radius:5px 9px 9px 5px;overflow:hidden;box-shadow:0 0 0 2px #ffffff40,0 18px 50px #000}
 #big img{display:block;width:100%;height:auto}
 #one h2{margin:0;font-size:22px;line-height:1.15;text-align:center;text-wrap:balance}
-#sts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;background:#fff2;border-radius:27px;padding:4px}
-#sts button{min-height:46px;border-radius:23px;font-weight:700;font-size:15px}
+#sts{display:grid;gap:8px;width:min(100%,300px)}
+#sts button{min-height:48px;border-radius:24px;font-weight:700;font-size:16px;background:#0004}
+#ox{position:fixed;z-index:1;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border-radius:50%;background:#0005;display:grid;place-items:center}#ox svg{width:22px;stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none}
 #sts [aria-pressed=true]{background:#fff;color:#1a1a1a}
 #ob{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#ob button{background:#fff2;border-radius:22px;min-height:44px;padding:0 18px;font-weight:700;font-size:15px}
 </style>
-<dialog id="one" aria-labelledby="ot"><div><div id="big"></div><h2 id="ot"></h2><div id="sts" role="group" aria-label="Status"></div><div id="ob"></div></div></dialog>
+<dialog id="one" aria-labelledby="ot"><button id="ox" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div><div id="big"></div><h2 id="ot"></h2><div id="sts" role="group" aria-label="Status"></div><div id="ob"></div></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 <script src="games.js?v=5"></script>
@@ -281,7 +282,7 @@ function draw(){
   const n=Math.max(0,Math.min(list.length-1,Math.round(x)));
   if(n!=cur){
     cur=at=n;const g=list[n];
-    $('t').innerHTML=g[1];$('m').innerHTML=`${N[g[2]]}${' · '+esc(g[6]+(g[4]?' · '+g[4]:''))}<span class="n"> · ${n+1} of ${list.length}</span>`;
+    $('t').innerHTML=g[1];$('m').innerHTML=`${esc(g[6]+(g[4]?' · '+g[4]:''))}<span class="n"> · ${n+1} of ${list.length}</span>`;
     document.body.style.setProperty('--wall',g[5]);
     const sl=sp.querySelectorAll('.g');sl.forEach((l,i)=>l.firstElementChild.setAttribute('aria-current',i==n));
     const b=sl[n];sp.scrollTo({left:b.offsetLeft-sp.offsetLeft-sp.clientWidth/2+17,behavior:calm.matches?'auto':'smooth'});
@@ -302,7 +303,7 @@ function open1(i){
   const g=up=list[i],c=flow.children[i].firstElementChild,m=c.querySelector('img'),f=c.getBoundingClientRect();
   $('big').style.setProperty('--a',m&&m.naturalWidth?m.naturalWidth/m.naturalHeight:.618);
   $('big').innerHTML=pic(g);$('ot').innerHTML=g[1];
-  $('ob').innerHTML=(g[7]?'<button data-w>Move back to wishlist</button>':'')+'<button data-x>Done</button>';
+  $('ob').innerHTML=(g[7]?'<button data-w>Move back to wishlist</button>':'');$('ob').hidden=!g[7];
   marks();$('one').showModal();
   if(!calm.matches){const t=$('big').getBoundingClientRect();
     $('big').animate([{transform:`translate(${f.left+f.width/2-t.left-t.width/2}px,${f.top+f.height/2-t.top-t.height/2}px) scale(${f.width/t.width})`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}
